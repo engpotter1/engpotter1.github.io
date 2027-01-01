@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمزة ناشي — Hamza Nashy</title>
+<meta property="og:title" content="حمزة ناشي — Hamza Nashy">
+<meta property="og:description" content="صفحات ويب بالعربي، ألعاب على المتصفح، وأدوات صغيرة. شغل شغّال تشوفه قبل ما تدفع.">
+<meta property="og:image" content="https://engpotter1.github.io/game-cover.jpg">
+<meta property="og:type" content="website">
+<meta name="description" content="حمزة ناشي: طالب حاسبات وذكاء اصطناعي، أبني صفحات وألعاب وأدوات صغيرة. Hamza Nashy — computer science student, builds web pages, games and small tools.">
+<style>
+  :root{
+    --ink:#0b0b0d; --ink2:#121216; --line:#26262c;
+    --gold:#d9a441; --gold-dim:#a97f2e;
+    --paper:#efe9dd; --muted:#9a968c;
+    --sans:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Sans Arabic",Arial,sans-serif;
+    --latin:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.65;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);
+       border-bottom:1px solid var(--line)}
+  .bar .in{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:700;letter-spacing:.2px;font-size:15px}
+  .brand span{color:var(--gold)}
+  .bar nav{margin-inline-start:auto;display:flex;gap:16px;align-items:center;font-size:13.5px}
+  .bar nav a{text-decoration:none;color:var(--muted)}
+  .bar nav a:hover{color:var(--paper)}
+  .lang{border:1px solid var(--line);background:transparent;color:var(--paper);border-radius:999px;
+        padding:5px 12px;font:600 12px/1 var(--mono);cursor:pointer;letter-spacing:.5px}
+  .lang:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* hero */
+  .hero{padding:70px 0 40px;position:relative}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(600px 320px at 78% 0%,rgba(217,164,65,.10),transparent 70%)}
+  .eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:1.6px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{max-width:620px;color:#c9c4b8;font-size:clamp(15px,2.1vw,18px);margin-top:20px}
+  .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{font-size:12.5px;color:#cfc9bd;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#101014}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;
+       padding:12px 18px;border-radius:10px;border:1px solid transparent}
+  .btn.gold{background:var(--gold);color:#1a1206}
+  .btn.gold:hover{background:#e8b558}
+  .btn.ghost{border-color:var(--line);color:var(--paper)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* sections */
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  .head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+  .num{font:600 12px/1 var(--mono);color:var(--gold);letter-spacing:1px}
+  h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+  /* work */
+  .work{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;position:relative}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .tag{position:absolute;top:10px;inset-inline-start:10px;font:600 10.5px/1 var(--mono);
+       background:rgba(11,11,13,.8);border:1px solid var(--line);color:var(--gold);padding:6px 9px;border-radius:6px}
+  .work h3{font-size:22px;margin-bottom:10px}
+  .work p{color:#c3beb2;font-size:14.5px;margin-bottom:14px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .lnk{font-size:13px;text-decoration:none;border-bottom:1px solid var(--gold-dim);color:var(--gold);padding-bottom:2px}
+  .lnk:hover{border-color:var(--gold)}
+  .facts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:12px;color:var(--muted)}
+  .facts b{color:var(--paper);font-weight:600}
+
+  /* certs */
+  .certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .cert{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#0f0f13}
+  .cert .k{font:600 10.5px/1 var(--mono);color:var(--gold);letter-spacing:1px;margin-bottom:8px}
+  .cert h4{font-size:15px;font-weight:700;margin-bottom:4px}
+  .cert p{font-size:12.5px;color:var(--muted)}
+
+  /* services */
+  .svc{display:grid;gap:12px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+       border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#0f0f13}
+  .row .t{font-size:15.5px;font-weight:700}
+  .row .d{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .row .p{font:700 15px/1.2 var(--sans);color:var(--gold);text-align:end;white-space:nowrap}
+  .row .p small{display:block;font:400 11px/1.5 var(--sans);color:var(--muted);margin-top:4px}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .big{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:20px;background:#0f0f13}
+  .big:hover{border-color:var(--gold)}
+  .big .k{font:600 10.5px/1 var(--mono);color:var(--gold);letter-spacing:1px;margin-bottom:10px}
+  .big .v{font-size:17px;font-weight:700;word-break:break-word}
+  .big .v.ltr{direction:ltr;text-align:start;font-family:var(--latin)}
+  footer{padding:34px 0 46px;border-top:1px solid var(--line);color:#6f6a61;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:820px){
+    .work,.certs,.contact{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:8px}
+    .row .p{text-align:start}
+    .hero{padding:48px 0 30px}
+    .bar nav a{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="in">
+    <div class="brand">حمزة <span>ناشي</span></div>
+    <nav>
+      <a href="#work" data-ar="الشغل" data-en="Work">الشغل</a>
+      <a href="#certs" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <button class="lang" id="lang" type="button">EN</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-ar="مصر · متاح للشغل عن بُعد" data-en="Egypt · available for remote work">مصر · متاح للشغل عن بُعد</div>
+    <h1 data-ar="أبني حاجات <em>بتشتغل</em>." data-en="I build things that <em>actually work</em>.">أبني حاجات <em>بتشتغل</em>.</h1>
+    <p class="lede" data-ar="صفحات ويب بالعربي، ألعاب على المتصفح، وأدوات صغيرة توفّر وقت الشغل اليومي. الشغل كله بيتسلّم شغّال، وتشوفه قبل ما تدفع."
+       data-en="Arabic web pages, browser games, and small tools that save daily busywork. Everything is delivered working, and you see it before you pay.">
+       صفحات ويب بالعربي، ألعاب على المتصفح، وأدوات صغيرة توفّر وقت الشغل اليومي. الشغل كله بيتسلّم شغّال، وتشوفه قبل ما تدفع.
+    </p>
+    <div class="who">
+      <span class="chip" data-ar="طالب حاسبات وذكاء اصطناعي — جامعة مدينة السادات" data-en="CS &amp; AI student — University of Sadat City">طالب حاسبات وذكاء اصطناعي — جامعة مدينة السادات</span>
+      <span class="chip" data-ar="فريق NUSC" data-en="Team NUSC">فريق NUSC</span>
+      <span class="chip" data-ar="Python · Excel · الويب" data-en="Python · Excel · Web">Python · Excel · الويب</span>
+    </div>
+    <div class="cta">
+      <a class="btn gold" href="#work" data-ar="شوف الشغل" data-en="See the work">شوف الشغل</a>
+      <a class="btn ghost" href="#contact" data-ar="كلّمني على واتساب" data-en="Message me on WhatsApp">كلّمني على واتساب</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">01</span>
+      <div>
+        <h2 data-ar="الشغل" data-en="Work">الشغل</h2>
+        <div class="sub" data-ar="حاجات مبنية وشغالة على النت، تقدر تفتحها دلوقتي" data-en="Things built and running — open them right now">حاجات مبنية وشغالة على النت، تقدر تفتحها دلوقتي</div>
+      </div>
+    </div>
+
+    <div class="work">
+      <a class="shot" href="https://engpotter1.github.io/scarab-of-dawn/" target="_blank" rel="noopener">
+        <span class="tag">LIVE</span>
+        <img src="game-cover.jpg" alt="Scarab of Dawn — title screen" loading="eager" width="1280" height="720">
+      </a>
+      <div>
+        <h3>Scarab of Dawn</h3>
+        <p data-ar="لعبة ألغاز من منظور الشخص الأول جوه مقام فرعوني. خمس شظايا من شعار متناثرة حوالين المذبح — تسحب كل واحدة بيدك لحد ما تركب، وكل قفل بيتفتح بيقرّب الفجر. وفيها حاجة مختلفة: تقدر تنزّل شعار جامعتك انت، واللعبة تبني نفس الأحجية من شعارك."
+           data-en="A first-person puzzle inside a pharaoh's shrine. Five pieces of a broken crest float around the altar — drag each one into place by hand and every lock that opens brings the dawn closer. The twist: you can upload your own university crest, and the game rebuilds the same puzzle from it.">
+           لعبة ألغاز من منظور الشخص الأول جوه مقام فرعوني. خمس شظايا من شعار متناثرة حوالين المذبح — تسحب كل واحدة بيدك لحد ما تركب، وكل قفل بيتفتح بيقرّب الفجر. وفيها حاجة مختلفة: تقدر تنزّل شعار جامعتك انت، واللعبة تبني نفس الأحجية من شعارك.
+        </p>
+        <div class="links">
+          <a class="lnk" href="https://engpotter1.github.io/scarab-of-dawn/" target="_blank" rel="noopener" data-ar="العب اللعبة ←" data-en="Play it →">العب اللعبة ←</a>
+          <a class="lnk" href="https://engpotter1.github.io/scarab-of-dawn/chroma/" target="_blank" rel="noopener" data-ar="نسخة الشعار الخاص ←" data-en="Crest-upload version →">نسخة الشعار الخاص ←</a>
+        </div>
+        <div class="facts">
+          <span><b data-ar="النوع:" data-en="Type:">النوع:</b> <span data-ar="لعبة ويب ثلاثية الأبعاد" data-en="3D web game">لعبة ويب ثلاثية الأبعاد</span></span>
+          <span><b data-ar="الفريق:" data-en="Team:">الفريق:</b> NUSC</span>
+          <span><b data-ar="مقدَّمة في:" data-en="Submitted to:">مقدَّمة في:</b> Z-Axis Awards 2027 — Gaming</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot" style="margin-top:20px">
+      <img src="game-play.jpg" alt="Scarab of Dawn — the shrine puzzle in play" loading="lazy" width="1280" height="720">
+    </div>
+    <div style="color:#7d786f;font-size:12px;margin-top:8px" data-ar="من جوه المقام — الشظايا حوالين المذبح، وكل واحدة بتتحرك بيدك." data-en="Inside the shrine — the fragments around the altar, each one moved by hand.">من جوه المقام — الشظايا حوالين المذبح، وكل واحدة بتتحرك بيدك.</div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">02</span>
+      <div>
+        <h2 data-ar="الشهادات" data-en="Certificates">الشهادات</h2>
+        <div class="sub" data-ar="التدريب اللي خلصته بالفعل" data-en="Training I have completed">التدريب اللي خلصته بالفعل</div>
+      </div>
+    </div>
+    <div class="certs">
+      <div class="cert">
+        <div class="k">HUAWEI ICT ACADEMY</div>
+        <h4 data-ar="أساسيات برمجة Python" data-en="Python Programming Basics">أساسيات برمجة Python</h4>
+        <p data-ar="٢٠٢٦" data-en="2026">٢٠٢٦</p>
+      </div>
+      <div class="cert">
+        <div class="k">HUAWEI ICT ACADEMY</div>
+        <h4 data-ar="نظرة عامة على الذكاء الاصطناعي" data-en="Overview of AI">نظرة عامة على الذكاء الاصطناعي</h4>
+        <p data-ar="٢٠٢٦" data-en="2026">٢٠٢٦</p>
+      </div>
+      <div class="cert">
+        <div class="k">INNOVEGYPT — ITIDA / TIEC</div>
+        <h4 data-ar="برنامج الابتكار وريادة الأعمال" data-en="Innovation &amp; entrepreneurship programme">برنامج الابتكار وريادة الأعمال</h4>
+        <p data-ar="٤٥ ساعة تدريب" data-en="45 training hours">٤٥ ساعة تدريب</p>
+      </div>
+      <div class="cert">
+        <div class="k">GOOGLE / ITI</div>
+        <h4 data-ar="Build with AI" data-en="Build with AI">Build with AI</h4>
+        <p data-ar="حضور" data-en="Attendance">حضور</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">03</span>
+      <div>
+        <h2 data-ar="الخدمات والأسعار" data-en="Services &amp; prices">الخدمات والأسعار</h2>
+        <div class="sub" data-ar="أسعار واضحة، وتسليم في ميعاد، والدفع بعد ما تشوف الشغل" data-en="Clear prices, delivery on time, and you pay after you see the work">أسعار واضحة، وتسليم في ميعاد، والدفع بعد ما تشوف الشغل</div>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="row">
+        <div>
+          <div class="t" data-ar="صفحة ويب عربية من صفحة واحدة" data-en="One-page Arabic website">صفحة ويب عربية من صفحة واحدة</div>
+          <div class="d" data-ar="تفتح بسرعة على الموبايل، فيها شغلك ورقمك وزرار واتساب · التسليم في أسبوع" data-en="Fast on mobile, with your work, your number and a WhatsApp button · delivered in a week">تفتح بسرعة على الموبايل، فيها شغلك ورقمك وزرار واتساب · التسليم في أسبوع</div>
+        </div>
+        <div class="p">١٢٠٠ ج.م<small data-ar="الدفع عند التسليم" data-en="paid on delivery">الدفع عند التسليم</small></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t" data-ar="أوصاف منتجات بالعربي" data-en="Arabic product descriptions">أوصاف منتجات بالعربي</div>
+          <div class="d" data-ar="عشرة أوصاف جاهزة لمتجرك، بمواصفات المنتج زي ما هي · التسليم في ٤٨ ساعة" data-en="Ten descriptions for your store, using the product's real specs · delivered in 48 hours">عشرة أوصاف جاهزة لمتجرك، بمواصفات المنتج زي ما هي · التسليم في ٤٨ ساعة</div>
+        </div>
+        <div class="p">٥٠٠ ج.م<small data-ar="للعشرة" data-en="for ten">للعشرة</small></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t" data-ar="ترجمة إنجليزي ↔ عربي" data-en="English ↔ Arabic translation">ترجمة إنجليزي ↔ عربي</div>
+          <div class="d" data-ar="ترجمة بشرية، والمراجعة والتدقيق متاحين لوحدهم" data-en="Human translation; proofreading and editing available separately">ترجمة بشرية، والمراجعة والتدقيق متاحين لوحدهم</div>
+        </div>
+        <div class="p">٥ سنت<small data-ar="للكلمة · المراجعة ٢ سنت" data-en="per word · editing 2¢">للكلمة · المراجعة ٢ سنت</small></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t" data-ar="تنظيم شيتات Excel والبيانات" data-en="Excel &amp; data cleanup">تنظيم شيتات Excel والبيانات</div>
+          <div class="d" data-ar="تنظيم، دمج، وإزالة التكرار، وتقارير بسيطة" data-en="Tidy up, merge, remove duplicates, and simple reports">تنظيم، دمج، وإزالة التكرار، وتقارير بسيطة</div>
+        </div>
+        <div class="p" data-ar="حسب الملف" data-en="by file">حسب الملف<small data-ar="قولي حجم الشغل وأنا أقولك السعر" data-en="tell me the size, I'll quote">قولي حجم الشغل وأنا أقولك السعر</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">04</span>
+      <div>
+        <h2 data-ar="تواصل" data-en="Contact">تواصل</h2>
+        <div class="sub" data-ar="مكتوب بس — مفيش مكالمات" data-en="Written only — no calls">مكتوب بس — مفيش مكالمات</div>
+      </div>
+    </div>
+    <div class="contact">
+      <a class="big" href="https://wa.me/201037731767" target="_blank" rel="noopener">
+        <div class="k">WHATSAPP</div>
+        <div class="v ltr">01037731767</div>
+      </a>
+      <a class="big" href="mailto:engpotter1@gmail.com">
+        <div class="k">EMAIL</div>
+        <div class="v ltr">engpotter1@gmail.com</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span data-ar="© ٢٠٢٦ حمزة ناشي" data-en="© 2026 Hamza Nashy">© ٢٠٢٦ حمزة ناشي</span>
+  <span data-ar="اتعملت بالعربي الأول" data-en="Built Arabic-first">اتعملت بالعربي الأول</span>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('lang');
+  var nodes = document.querySelectorAll('[data-ar]');
+  var current = 'ar';
+  function apply(lang){
+    current = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.innerHTML = v;
+    });
+    btn.textContent = (lang === 'ar') ? 'EN' : 'ع';
+    try { localStorage.setItem('lang', lang); } catch(e){}
+  }
+  btn.addEventListener('click', function(){ apply(current === 'ar' ? 'en' : 'ar'); });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch(e){}
+  if (saved === 'en') apply('en');
+})();
+</script>
+</body>
+</html>
